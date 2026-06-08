@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SETTU V | Data Science & Developer Resume</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    /* CSS custom properties for dual themes */
+    :root {
+      /* Dark Theme (Default portfolio-inspired tech style) */
+      --bg-body: #020a12;
+      --bg-resume: rgba(5, 15, 26, 0.95);
+      --border-accent: rgba(0, 180, 255, 0.2);
+      --border-accent-hover: rgba(0, 255, 234, 0.5);
+      --text-main: #e8f4fd;
+      --text-sub: #7a9bb5;
+      --text-muted: #4e6a80;
+      --accent: #00b4ff;
+      --accent-secondary: #00ffea;
+      --accent-green: #00ff9f;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      --card-bg: rgba(5, 20, 40, 0.4);
+    }
+
+    [data-theme="light"] {
+      /* Light Theme (Clean corporate tech style) */
+      --bg-body: #f4f7f9;
+      --bg-resume: #ffffff;
+      --border-accent: rgba(0, 100, 200, 0.15);
+      --border-accent-hover: rgba(0, 180, 255, 0.4);
+      --text-main: #1e293b;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-secondary: #0ea5e9;
+      --accent-green: #10b981;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --card-bg: #f8fafc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6rem 2rem 4rem;
+      line-height: 1.5;
+    }
+
+    /* Interactive Control Header */
+    .controls {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      backdrop-filter: blur(14px);
+      background: rgba(2, 10, 18, 0.85);
+      border-bottom: 1px solid var(--border-accent);
+      z-index: 1000;
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    [data-theme="light"] .controls {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.2rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid var(--border-accent);
+      background: transparent;
+      color: var(--accent-secondary);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .btn:hover {
+      border-color: var(--accent-secondary);
+      color: var(--text-main);
+      transform: translateY(-2px);
+      box-shadow: 0 0 12px var(--border-accent-hover);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      color: #020a12 !important;
+      border: none;
+      box-shadow: 0 4px 10px rgba(0, 180, 255, 0.2);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 15px var(--accent-secondary);
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--accent-secondary);
+      border: 1px solid var(--border-accent);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: rotate(30deg) scale(1.1);
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 10px var(--border-accent-hover);
+    }
+
+    /* Resume Container */
+    .resume-container {
+      width: 100%;
+      max-width: 900px;
+      background-color: var(--bg-resume);
+      border: 1px solid var(--border-accent);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Futuristic Neon Grid Overlay in Dark Mode */
+    .resume-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary), var(--accent-green));
+    }
+
+    /* Header Section */
+    .resume-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--border-accent);
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .header-left h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 800;
+      font-size: 2.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+    }
+
+    .header-left h2 {
+      font-family: 'Share Tech Mono', monospace;
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: var(--accent-green);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+    }
+
+    .header-right {
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 0.6rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .contact-item i {
+      color: var(--accent-secondary);
+      width: 14px;
+      text-align: center;
+    }
+
+    .contact-item:hover {
+      color: var(--accent-secondary);
+    }
+
+    /* Body Layout (Grid) */
+    .resume-body {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2.5rem;
+    }
+
+    /* Section Styling */
+    .resume-section {
+      margin-bottom: 2.2rem;
+    }
+
+    .section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-secondary);
+      border-bottom: 1px solid var(--border-accent);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title i {
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .summary-text {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+      text-align: justify;
+    }
+
+    /* Work & Education Items */
+    .timeline-item {
+      position: relative;
+      padding-left: 1.2rem;
+      border-left: 2px solid var(--border-accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.3rem;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .timeline-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .timeline-org {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .timeline-date {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      background: var(--card-bg);
+      border: 1px solid var(--border-accent);
+      padding: 0.15rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .timeline-desc {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin-top: 0.5rem;
+    }
+
+    .timeline-desc ul {
+      list-style-type: none;
+    }
+
+    .timeline-desc li {
+      position: relative;
+      padding-left: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-desc li::before {
+      content: '>';
+      position: absolute;
+      left: 0;
+      color: var(--accent-secondary);
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    /* Skills Grid */
+    .skills-block {
+      margin-bottom: 1.2rem;
+    }
+
+    .skills-category {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-sub);
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .skill-badge {
+      background: var(--card-bg);
+      border: 1px solid var(--border-accent);
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--text-sub);
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .skill-badge:hover {
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+      transform: translateY(-1px);
+    }
+
+    /* Projects / Certificates */
+    .card-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border-accent);
+      border-radius: 6px;
+      padding: 0.85rem;
+      margin-bottom: 0.85rem;
+      transition: all 0.25s ease;
+    }
+
+    .card-item:hover {
+      border-color: var(--accent-secondary);
+      transform: translateX(3px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .card-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent-secondary);
+      background: rgba(0, 255, 234, 0.05);
+      border: 1px solid rgba(0, 255, 234, 0.2);
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      line-height: 1.4;
+      margin: 0.35rem 0;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .card-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: 'Share Tech Mono', monospace;
+      font-weight: 600;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+      color: var(--accent-secondary);
+    }
+
+    /* Simple List Items (Honors / Awards) */
+    .simple-list {
+      list-style-type: none;
+    }
+
+    .simple-list-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .simple-list-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      margin-top: 6px;
+      box-shadow: 0 0 6px var(--accent-green);
+      flex-shrink: 0;
+    }
+
+    .simple-list-title {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .simple-list-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    /* Print instruction banner */
+    .print-tip {
+      background: var(--card-bg);
+      border: 1px solid var(--border-accent);
+      border-radius: 8px;
+      padding: 0.8rem 1.2rem;
+      margin-bottom: 2rem;
+      width: 100%;
+      max-width: 900px;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .print-tip i {
+      color: var(--accent-green);
+      font-size: 1.2rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 850px) {
+      body {
+        padding: 6rem 1rem 3rem;
+      }
+
+      .resume-container {
+        padding: 1.8rem;
+      }
+
+      .resume-body {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .resume-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-right {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       PRINT AND PDF OPTIMIZATION STYLES
+       When printed, this CSS perfectly formats the content into a standard A4 
+       single-page executive resume in clean black-and-white.
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      /* Reset sizes & body backgrounds for high contrast physical prints */
+      html,
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-family: 'Inter', Arial, sans-serif !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.4 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      /* Hide screen-only interactive controls and tips */
+      .controls,
+      .print-tip {
+        display: none !important;
+      }
+
+      /* Flatten resume container margins and border styles for print layout */
+      .resume-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 10mm 12mm 5mm 12mm !important;
+        background: #ffffff !important;
+        border-radius: 0 !important;
+      }
+
+      .resume-container::before {
+        display: none !important;
+        /* Hide neon top border */
+      }
+
+      /* Header modifications */
+      .resume-header {
+        border-bottom: 1px solid #111111 !important;
+        padding-bottom: 2mm !important;
+        margin-bottom: 4mm !important;
+      }
+
+      .header-left h1 {
+        font-size: 24pt !important;
+        color: #111111 !important;
+        background: none !important;
+        -webkit-background-clip: unset !important;
+        background-clip: unset !important;
+        color: #111111 !important;
+        letter-spacing: 1px !important;
+      }
+
+      .header-left h2 {
+        font-size: 11pt !important;
+        color: #333333 !important;
+        letter-spacing: 1px !important;
+        margin-top: 1mm !important;
+        font-weight: 700 !important;
+      }
+
+      .header-right {
+        grid-template-columns: auto auto !important;
+        gap: 1mm 4mm !important;
+        font-size: 8pt !important;
+        color: #222222 !important;
+      }
+
+      .contact-item {
+        color: #222222 !important;
+      }
+
+      .contact-item i {
+        color: #111111 !important;
+      }
+
+      /* Grid elements convert into tight side-by-side print columns */
+      .resume-body {
+        grid-template-columns: 1.4fr 1fr !important;
+        gap: 5mm !important;
+      }
+
+      /* Tighten Section headings */
+      .resume-section {
+        margin-bottom: 3.5mm !important;
+      }
+
+      .section-title {
+        font-size: 10.5pt !important;
+        color: #111111 !important;
+        border-bottom: 1px solid #111111 !important;
+        padding-bottom: 0.5mm !important;
+        margin-bottom: 2mm !important;
+        font-weight: 800 !important;
+      }
+
+      .section-title i {
+        display: none !important;
+        /* Hide fontawesome icons on paper */
+      }
+
+      /* Tighten Timeline details for printing */
+      .timeline-item {
+        padding-left: 0 !important;
+        border-left: none !important;
+        margin-bottom: 2.5mm !important;
+      }
+
+      .timeline-item::before {
+        display: none !important;
+        /* Hide timeline nodes */
+      }
+
+      .timeline-header {
+        margin-bottom: 0.5mm !important;
+      }
+
+      .timeline-title {
+        font-size: 9.5pt !important;
+        font-weight: 700 !important;
+        color: #111111 !important;
+      }
+
+      .timeline-org {
+        font-size: 9pt !important;
+        color: #222222 !important;
+      }
+
+      .timeline-date {
+        font-size: 7.5pt !important;
+        color: #333333 !important;
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        font-weight: bold !important;
+      }
+
+      .timeline-desc {
+        font-size: 8pt !important;
+        color: #222222 !important;
+        margin-top: 0.5mm !important;
+      }
+
+      .timeline-desc li {
+        margin-bottom: 0.2mm !important;
+      }
+
+      .summary-text {
+        font-size: 8pt !important;
+        color: #222222 !important;
+        line-height: 1.4 !important;
+      }
+
+      /* Skill Badge optimization for standard black & white print */
+      .skill-badges {
+        gap: 1.5mm !important;
+      }
+
+      .skill-badge {
+        background: transparent !important;
+        border: 1px solid #666666 !important;
+        color: #111111 !important;
+        font-size: 7.5pt !important;
+        padding: 0.2mm 1.5mm !important;
+        border-radius: 2px !important;
+      }
+
+      /* Cards transform into inline summaries on paper */
+      .card-item {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px dashed #cccccc !important;
+        padding: 1.5mm 0 !important;
+        margin-bottom: 1.5mm !important;
+        border-radius: 0 !important;
+      }
+
+      .card-item:hover {
+        transform: none !important;
+      }
+
+      .card-header {
+        margin-bottom: 0.2mm !important;
+      }
+
+      .card-title {
+        font-size: 9pt !important;
+        color: #111111 !important;
+      }
+
+      .card-tag {
+        font-size: 7pt !important;
+        color: #111111 !important;
+        background: transparent !important;
+        border: 1px solid #333333 !important;
+        padding: 0.1mm 0.8mm !important;
+      }
+
+      .card-desc {
+        font-size: 8pt !important;
+        color: #333333 !important;
+        margin: 0.2mm 0 !important;
+      }
+
+      .card-meta {
+        font-size: 7.5pt !important;
+        color: #444444 !important;
+        margin-top: 0.2mm !important;
+      }
+
+      /* Hide interactive anchors or replace with plain text */
+      .card-link {
+        display: none !important;
+      }
+
+      /* Honors lists */
+      .simple-list-item {
+        gap: 2mm !important;
+        margin-bottom: 1.5mm !important;
+        font-size: 8pt !important;
+        color: #222222 !important;
+      }
+
+      .simple-list-dot {
+        width: 4px !important;
+        height: 4px !important;
+        background: #111111 !important;
+        box-shadow: none !important;
+        margin-top: 4px !important;
+      }
+
+      .simple-list-title {
+        color: #111111 !important;
+      }
+
+      .simple-list-sub {
+        color: #444444 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Screen Navigation Header -->
+  <header class="controls">
+    <a href="index.html" class="btn"><i class="fas fa-arrow-left"></i> Portfolio</a>
+    <div class="btn-group">
+      <button onclick="window.print()" class="btn btn-primary"><i class="fas fa-print"></i> Print / Save PDF</button>
+      <button id="themeBtn" class="theme-toggle" aria-label="Toggle light theme"><i class="fas fa-sun"></i></button>
+    </div>
+  </header>
+
+
+  <!-- Main Resume Frame -->
+  <main class="resume-container">
+
+    <!-- Resume Header Section -->
+    <section class="resume-header">
+      <div class="header-left">
+        <h1>Settu V</h1>
+        <h2>Data Analyst & Python Developer</h2>
+      </div>
+      <div class="header-right">
+        <a href="mailto:settuvinayagam2710@gmail.com" class="contact-item">
+          <i class="fas fa-envelope"></i> settuvinayagam2710@gmail.com
+        </a>
+        <a href="tel:+919361539100" class="contact-item">
+          <i class="fas fa-phone-alt"></i> +91 9361539100
+        </a>
+        <span class="contact-item">
+          <i class="fas fa-map-marker-alt"></i> Tirupattur, TN, India
+        </span>
+        <a href="https://github.com/settuv" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <i class="fab fa-github"></i> github.com/settuv
+        </a>
+        <a href="https://www.linkedin.com/in/settuv2004" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <i class="fab fa-linkedin-in"></i> linkedin.com/in/settuv2004
+        </a>
+      </div>
+    </section>
+
+    <!-- Resume Content Body -->
+    <div class="resume-body">
+
+      <!-- Left Column (Summary, Experience, Education) -->
+      <div class="body-left">
+
+        <!-- Summary Section -->
+        <section class="resume-section">
+          <h3 class="section-title"><i class="fas fa-user"></i> Professional Profile</h3>
+          <p class="summary-text">
+            A passionate and driven B.Sc. Data Science graduate with a strong analytical foundation and hands-on
+            internship experience. Ready to transition into a professional entry-level Data Analyst or Python Developer
+            role. Experienced in processing raw databases, performing descriptive and exploratory data analysis, and
+            translating complex dataset architectures into clean, interactive dashboards that support data-driven
+            executive decisions.
+          </p>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="resume-section">
+          <h3 class="section-title"><i class="fas fa-briefcase"></i> Experience</h3>
+
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">Data Analyst Intern</span>
+              <span class="timeline-date">Jun 2025 – Nov 2025</span>
+            </div>
+            <div class="timeline-org">Tecxy</div>
+            <div class="timeline-desc">
+              <ul>
+                <li>Engineered interactive Power BI and Tableau dashboards, improving team metrics visibility and
+                  operational reporting speed.</li>
+                <li>Wrote and optimized complex SQL queries to clean, structure, and retrieve live transaction records
+                  from relational databases.</li>
+                <li>Conducted exploratory data analysis (EDA) using Python (Pandas) to uncover valuable insights and
+                  support executive decision-making.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Education Section -->
+        <section class="resume-section">
+          <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h3>
+
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">B.Sc. Data Science</span>
+              <span class="timeline-date">2023 – 2026</span>
+            </div>
+            <div class="timeline-org">Sacred Heart College, Tirupattur</div>
+            <div class="timeline-desc">
+              Graduated with a strong academic standing, earning a cumulative **CGPA of 8.5**. Specialization in
+              statistics, query operations, and predictive modeling.
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">Higher Secondary Education</span>
+              <span class="timeline-date">2021 – 2023</span>
+            </div>
+            <div class="timeline-org">State Board of School Education</div>
+            <div class="timeline-desc">
+              Completed State Board examinations with an aggregate score of **85%**.
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-title">Web Designing Course</span>
+              <span class="timeline-date">Nov 2024</span>
+            </div>
+            <div class="timeline-org">Sacred Heart College</div>
+            <div class="timeline-desc">
+              Hands-on training in core front-end languages (HTML, CSS), layout grid styles, and interface aesthetics.
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column (Skills, Projects, Certs, Honors) -->
+      <div class="body-right">
+
+        <!-- Technical Arsenal Section -->
+        <section class="resume-section">
+          <h3 class="section-title"><i class="fas fa-tools"></i> Core Tech Arsenal</h3>
+
+          <div class="skills-block">
+            <div class="skills-category">Programming</div>
+            <div class="skill-badges">
+              <span class="skill-badge">Python</span>
+              <span class="skill-badge">SQL</span>
+              <span class="skill-badge">R Program</span>
+              <span class="skill-badge">PHP</span>
+              <span class="skill-badge">C++</span>
+            </div>
+          </div>
+
+          <div class="skills-block">
+            <div class="skills-category">Data Science & Analysis</div>
+            <div class="skill-badges">
+              <span class="skill-badge">Power BI</span>
+              <span class="skill-badge">Tableau</span>
+              <span class="skill-badge">Excel</span>
+              <span class="skill-badge">Pandas</span>
+              <span class="skill-badge">Matplotlib</span>
+              <span class="skill-badge">Seaborn</span>
+              <span class="skill-badge">Data Cleaning</span>
+            </div>
+          </div>
+
+          <div class="skills-block">
+            <div class="skills-category">Web & Tools</div>
+            <div class="skill-badges">
+              <span class="skill-badge">HTML5</span>
+              <span class="skill-badge">CSS3</span>
+              <span class="skill-badge">JavaScript</span>
+              <span class="skill-badge">MySQL</span>
+              <span class="skill-badge">Git & GitHub</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="resume-section">
+          <h3 class="section-title"><i class="fas fa-code-branch"></i> Key Projects</h3>
+
+          <div class="card-item">
+            <div class="card-header">
+              <span class="card-title">Student Performance Analysis</span>
+              <span class="card-tag">Python & SQL</span>
+            </div>
+            <p class="card-desc">Created database queries and analytics workflows using Python Pandas to model,
+              visualize, and report key student achievement indicators for educators.</p>
+            <div class="card-meta">
+              <span>Academic Project</span>
+              <a href="https://github.com/settuv/student-performance-analysis" target="_blank" rel="noopener noreferrer"
+                class="card-link"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+
+          <div class="card-item">
+            <div class="card-header">
+              <span class="card-title">Dept Fest Registration System</span>
+              <span class="card-tag">PHP & MySQL</span>
+            </div>
+            <p class="card-desc">Designed a full-stack booking portal with robust database management, real-time ticket
+              sales tracking, and interactive admin metrics dashboards.</p>
+            <div class="card-meta">
+              <span>Full-Stack Web</span>
+              <a href="https://github.com/settuv/dept-fest-mgmt" target="_blank" rel="noopener noreferrer"
+                class="card-link"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Credentials / Simulation Section -->
+        <section class="resume-section">
+          <h3 class="section-title"><i class="fas fa-award"></i> Simulation Credentials</h3>
+
+          <div class="card-item">
+            <div class="card-header">
+              <span class="card-title">Tata Visualisation Simulation</span>
+              <span class="card-tag">Forage</span>
+            </div>
+            <p class="card-desc">Analyzed client objectives, constructed business scenario metrics, and structured
+              custom visual charts using Power BI.</p>
+            <div class="card-meta">
+              <span>Tata Group / 2026</span>
+            </div>
+          </div>
+
+          <div class="card-item">
+            <div class="card-header">
+              <span class="card-title">Tata GenAI Data Analytics</span>
+              <span class="card-tag">Forage</span>
+            </div>
+            <p class="card-desc">Applied AI/ML tools to model delinquency risk metrics and structured data storytelling
+              presentation slides for executives.</p>
+            <div class="card-meta">
+              <span>Tata Group / 2026</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Achievements / Honors Section -->
+        <section class="resume-section">
+          <h3 class="section-title"><i class="fas fa-trophy"></i> Key Honors</h3>
+          <ul class="simple-list">
+            <li class="simple-list-item">
+              <div class="simple-list-dot"></div>
+              <div>
+                <span class="simple-list-title">Outstanding Student Award</span>
+                <div class="simple-list-sub">Department of Data Science, Sacred Heart College (Apr 2025)</div>
+              </div>
+            </li>
+            <li class="simple-list-item">
+              <div class="simple-list-dot"></div>
+              <div>
+                <span class="simple-list-title">1st Place Prompt Champion</span>
+                <div class="simple-list-sub">Prompt Engineering Competition, Tamil Nadu Library Assoc.</div>
+              </div>
+            </li>
+            <li class="simple-list-item">
+              <div class="simple-list-dot"></div>
+              <div>
+                <span class="simple-list-title">Department Secretary Leadership</span>
+                <div class="simple-list-sub">Directed multiple departmental symposiums and student outreach campaigns.
+                </div>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Script for Theme Toggle Control -->
+  <script>
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = themeBtn.querySelector('i');
+
+    // Load theme from localStorage
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+
+    themeBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+
+    function updateThemeIcon(theme) {
+      if (theme === 'dark') {
+        themeIcon.className = 'fas fa-sun';
+        themeBtn.title = 'Switch to corporate light theme';
+      } else {
+        themeIcon.className = 'fas fa-moon';
+        themeBtn.title = 'Switch to tech dark theme';
+      }
+    }
+  </script>
+</body>
+
+</html>

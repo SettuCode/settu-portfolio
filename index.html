@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SETTU V | Data Science Portfolio</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    :root {
+      --bg-primary: #020a12;
+      /* Deep void blue-black */
+      --bg-secondary: #050f1a;
+      /* Dark navy */
+      --bg-card: rgba(5, 20, 40, 0.7);
+      /* Glassmorphism dark */
+
+      /* Neon Spectrum Accents */
+      --neon-blue: #00b4ff;
+      /* Primary Neon Blue */
+      --neon-cyan: #00ffea;
+      /* Secondary Neon Cyan */
+      --neon-green: #00ff9f;
+      /* Tertiary Neon Green */
+      --neon-purple: #9b59b6;
+      /* Accent Purple */
+
+      /* Text Emphasis */
+      --text-primary: #e8f4fd;
+      /* Off-white with blue tint */
+      --text-secondary: #7a9bb5;
+      /* Muted blue-grey */
+      --text-muted: #3a5a72;
+      /* Dark muted blue */
+
+      /* Borders & Shadows */
+      --border-neon: rgba(0, 180, 255, 0.18);
+      --border-neon-hover: rgba(0, 255, 234, 0.45);
+      --glow-blue: 0 0 10px rgba(0, 180, 255, 0.35);
+      --glow-cyan: 0 0 15px rgba(0, 255, 234, 0.45);
+
+      /* Galaxy Radial Radii */
+      --r1: 98px;
+      --r2: 178px;
+      --r3: 248px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Exo 2', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, var(--neon-blue), var(--neon-cyan));
+      border-radius: 12px;
+      box-shadow: 0 0 5px var(--neon-cyan);
+    }
+
+    /* smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* glassmorphic nav */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      backdrop-filter: blur(14px);
+      background: rgba(2, 10, 18, 0.75);
+      border-bottom: 1px solid var(--border-neon);
+      z-index: 1000;
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--neon-cyan);
+      object-fit: cover;
+      box-shadow: 0 0 10px rgba(0, 255, 234, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .logo:hover .logo-img {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 0 15px rgba(0, 255, 234, 0.7);
+    }
+
+    .logo-text-wrapper {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      text-align: left;
+    }
+
+    .logo-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--text-primary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(0, 180, 255, 0.5);
+      transition: color 0.3s ease;
+    }
+
+    .logo:hover .logo-name {
+      color: var(--neon-cyan);
+    }
+
+    .logo-role {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      font-family: 'Rajdhani', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--neon-cyan);
+      text-shadow: 0 0 8px rgba(0, 255, 234, 0.5);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+      transition: width 0.3s ease;
+      box-shadow: 0 0 8px var(--neon-cyan);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--neon-blue);
+      text-shadow: 0 0 8px var(--neon-blue);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      background: rgba(5, 15, 26, 0.96);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem;
+      z-index: 999;
+      transform: translateY(-120%);
+      transition: 0.3s ease;
+      border-bottom: 1px solid var(--border-neon-hover);
+    }
+
+    .mobile-menu.open {
+      transform: translateY(0);
+    }
+
+    .mobile-menu a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 1.1rem;
+      padding: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--neon-cyan);
+      text-shadow: 0 0 8px var(--neon-cyan);
+    }
+
+    /* sections */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--text-primary);
+      text-shadow: 0 0 8px rgba(0, 180, 255, 0.5);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+      border-radius: 4px;
+      box-shadow: 0 0 5px var(--neon-cyan);
+    }
+
+    /* hero */
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      padding-top: 2rem;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-badge {
+      background: rgba(0, 180, 255, 0.08);
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1.2rem;
+      border-radius: 4px;
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--neon-cyan);
+      border: 1px solid var(--border-neon);
+      margin-bottom: 1.5rem;
+      font-family: 'Share Tech Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      box-shadow: inset 0 0 8px rgba(0, 255, 234, 0.1);
+    }
+
+    .hero h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(0, 180, 255, 0.4);
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+    }
+
+    .hero-role {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      border-left: 3px solid var(--neon-blue);
+      padding-left: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      max-width: 550px;
+      font-size: 1.05rem;
+    }
+
+    .hero-info-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .info-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      border-radius: 4px;
+      padding: 0.6rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      font-family: 'Share Tech Mono', monospace;
+      transition: all 0.25s ease;
+      color: var(--text-primary);
+    }
+
+    .info-chip:hover {
+      border-color: var(--border-neon-hover);
+      box-shadow: 0 0 12px rgba(0, 255, 234, 0.2);
+    }
+
+    .info-chip i {
+      color: var(--neon-cyan);
+      font-size: 1rem;
+      filter: drop-shadow(0 0 4px var(--neon-cyan));
+    }
+
+    .hero-avatar {
+      flex: 0.5;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .avatar-circle {
+      width: 270px;
+      height: 270px;
+      background: var(--bg-secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--neon-blue);
+      box-shadow: 0 0 25px rgba(0, 180, 255, 0.4);
+      overflow: hidden;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .avatar-circle::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border: 1px dashed var(--neon-cyan);
+      border-radius: 50%;
+      animation: rotate-avatar 20s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rotate-avatar {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .avatar-circle img {
+      width: 90%;
+      height: 90%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 255, 234, 0.3);
+    }
+
+    .avatar-initials {
+      font-size: 5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .social-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--bg-card);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid var(--border-neon);
+      text-decoration: none;
+    }
+
+    .social-icon:hover {
+      background: rgba(0, 180, 255, 0.15);
+      color: var(--neon-cyan);
+      transform: translateY(-4px) scale(1.05);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 255, 234, 0.4);
+    }
+
+    /* cards */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.25s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--neon-cyan);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px -5px rgba(0, 255, 234, 0.2);
+    }
+
+    .skill-card h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .skill-card h3 i {
+      color: var(--neon-cyan);
+      filter: drop-shadow(0 0 4px var(--neon-cyan));
+    }
+
+    .skill-badge-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-badge {
+      background: rgba(0, 180, 255, 0.06);
+      padding: 0.35rem 1rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-weight: 500;
+      border: 1px solid var(--border-neon);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .skill-badge:hover {
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      background: rgba(0, 255, 234, 0.08);
+      box-shadow: 0 0 8px rgba(0, 255, 234, 0.15);
+    }
+
+    /* achievements & projects */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .achievement-card,
+    .project-card,
+    .cert-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-neon);
+      transition: all 0.25s ease;
+    }
+
+    .achievement-card:hover,
+    .project-card:hover,
+    .cert-card:hover {
+      border-color: var(--neon-cyan);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px -10px rgba(0, 255, 234, 0.25);
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      font-size: 1.6rem;
+      color: var(--neon-cyan);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-secondary);
+      border-radius: 4px;
+      border: 1px solid var(--border-neon);
+      box-shadow: inset 0 0 10px rgba(0, 180, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .achievement-card:hover .card-icon,
+    .project-card:hover .card-icon,
+    .cert-card:hover .card-icon {
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 255, 234, 0.3), inset 0 0 10px rgba(0, 255, 234, 0.2);
+    }
+
+    .achievement-card h4,
+    .project-card h4,
+    .cert-card h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-primary);
+    }
+
+    .date-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--neon-cyan);
+      background: rgba(0, 180, 255, 0.08);
+      border: 1px solid var(--border-neon);
+      display: inline-block;
+      padding: 0.25rem 0.8rem;
+      border-radius: 4px;
+      margin-top: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.8rem 0;
+    }
+
+    .project-tag {
+      background: rgba(0, 255, 234, 0.05);
+      border: 1px solid rgba(0, 255, 234, 0.2);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 4px;
+      color: var(--neon-cyan);
+      transition: all 0.2s ease;
+    }
+
+    .project-tag:hover {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 255, 234, 0.1);
+    }
+
+    /* Project card enhancements */
+    .project-img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border-neon);
+      background: var(--bg-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .project-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .project-card:hover .project-img {
+      transform: scale(1.06);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .project-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.75rem;
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--neon-cyan);
+      border: 1px solid rgba(0, 255, 234, 0.2);
+      background: rgba(0, 255, 234, 0.03);
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      font-weight: 600;
+    }
+
+    .project-link-btn:hover {
+      background: rgba(0, 255, 234, 0.12);
+      border-color: var(--neon-cyan);
+      color: #fff;
+      box-shadow: 0 0 10px rgba(0, 255, 234, 0.3);
+    }
+
+    /* timeline/education & experience */
+    .edu-item,
+    .exp-item {
+      background: var(--bg-card);
+      border-left: 4px solid var(--neon-blue);
+      border-top: 1px solid var(--border-neon);
+      border-right: 1px solid var(--border-neon);
+      border-bottom: 1px solid var(--border-neon);
+      padding: 1.2rem 1.5rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      transition: all 0.25s ease;
+    }
+
+    .exp-item {
+      border-left-color: var(--neon-green);
+    }
+
+    .edu-item:hover {
+      border-left-color: var(--neon-cyan);
+      border-top-color: var(--border-neon-hover);
+      border-right-color: var(--border-neon-hover);
+      border-bottom-color: var(--border-neon-hover);
+      box-shadow: 0 5px 15px rgba(0, 180, 255, 0.08);
+    }
+
+    .exp-item:hover {
+      border-left-color: var(--neon-cyan);
+      border-top-color: var(--border-neon-hover);
+      border-right-color: var(--border-neon-hover);
+      border-bottom-color: var(--border-neon-hover);
+      box-shadow: 0 5px 15px rgba(0, 255, 159, 0.08);
+    }
+
+    .edu-degree {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-primary);
+    }
+
+    .edu-detail {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+    }
+
+    /* contact section */
+    .contact-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 2.5rem;
+      border: 1px solid var(--border-neon);
+      backdrop-filter: blur(8px);
+    }
+
+    .contact-info {
+      flex: 1;
+    }
+
+    .contact-info p {
+      margin: 1.2rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: 'Exo 2', sans-serif;
+      color: var(--text-secondary);
+    }
+
+    .contact-info i {
+      color: var(--neon-cyan);
+      filter: drop-shadow(0 0 4px var(--neon-cyan));
+    }
+
+    .contact-form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      background: rgba(2, 10, 18, 0.8);
+      border: 1px solid var(--border-neon);
+      padding: 1rem 1.2rem;
+      border-radius: 4px;
+      color: var(--text-primary);
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 255, 234, 0.3);
+      outline: none;
+    }
+
+    .contact-form button {
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+      border: none;
+      padding: 1rem;
+      border-radius: 4px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--bg-primary);
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 180, 255, 0.3);
+    }
+
+    .contact-form button:hover {
+      box-shadow: 0 0 20px rgba(0, 255, 234, 0.5);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem;
+      border-top: 1px solid var(--border-neon);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--bg-secondary);
+    }
+
+    /* gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-neon);
+      position: relative;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      background: var(--bg-secondary);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.5s ease;
+      opacity: 0.85;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: -100%;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(to top, rgba(2, 10, 18, 0.95), transparent);
+      padding: 2rem 1.2rem 1.2rem;
+      transition: all 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      bottom: 0;
+    }
+
+    .gallery-overlay h4 {
+      font-family: 'Rajdhani', sans-serif;
+      color: var(--neon-cyan);
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+    }
+
+    /* blog */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+
+    .blog-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-card:hover {
+      border-color: var(--neon-cyan);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px -5px rgba(0, 255, 234, 0.2);
+    }
+
+    .blog-img {
+      width: 100%;
+      height: 200px;
+      background: var(--bg-secondary);
+      position: relative;
+    }
+
+    .blog-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      transition: all 0.3s ease;
+    }
+
+    .blog-card:hover .blog-img img {
+      opacity: 1;
+    }
+
+    .blog-date {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--neon-blue);
+      color: var(--bg-primary);
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 0 10px rgba(0, 180, 255, 0.5);
+    }
+
+    .blog-content {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.8rem;
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .blog-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .blog-link {
+      color: var(--neon-cyan);
+      text-decoration: none;
+      font-family: 'Share Tech Mono', monospace;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .blog-link:hover {
+      color: var(--neon-blue);
+      gap: 0.8rem;
+      text-shadow: 0 0 8px rgba(0, 180, 255, 0.3);
+    }
+
+    /* resume */
+    .resume-section {
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(0, 180, 255, 0.1) 0%, var(--bg-card) 70%);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      padding: 3.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .resume-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0, 255, 234, 0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .resume-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin: 2rem auto;
+      max-width: 960px;
+      text-align: left;
+    }
+
+    .resume-summary-card {
+      background: rgba(2, 10, 18, 0.6);
+      border: 1px solid rgba(0, 180, 255, 0.15);
+      border-radius: 8px;
+      padding: 1.2rem;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .resume-summary-card:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 255, 234, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .resume-summary-card h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--neon-cyan);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .resume-summary-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .resume-summary-card i {
+      color: var(--neon-blue);
+      filter: drop-shadow(0 0 3px var(--neon-blue));
+    }
+
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+      color: var(--bg-primary);
+      padding: 1rem 2.2rem;
+      border-radius: 4px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 180, 255, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px rgba(0, 255, 234, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--neon-blue);
+      border-radius: 4px;
+      padding: 0.6rem 1.5rem;
+      color: var(--neon-blue);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 180, 255, 0.1);
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 255, 234, 0.2);
+    }
+
+    /* SKILL GALAXY */
+    .galaxy-wrapper {
+      width: 100%;
+      overflow: hidden;
+      padding: 2rem 0;
+    }
+
+    .galaxy-container {
+      position: relative;
+      width: 100%;
+      height: 550px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .sun-avatar {
+      width: 100px;
+      height: 110px;
+      border-radius: 0px;
+      overflow: hidden;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+    }
+
+    .sun-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .galaxy-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border: 1px dashed rgba(0, 180, 255, 0.2);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .g-ring-1 {
+      width: calc(var(--r1) * 2);
+      height: calc(var(--r1) * 2);
+    }
+
+    .g-ring-2 {
+      width: calc(var(--r2) * 2);
+      height: calc(var(--r2) * 2);
+    }
+
+    .g-ring-3 {
+      width: calc(var(--r3) * 2);
+      height: calc(var(--r3) * 2);
+    }
+
+    .planet-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      animation: orbit-anim var(--duration) linear infinite;
+      z-index: 10;
+    }
+
+    .planet-container.rev {
+      animation-name: orbit-anim-rev;
+    }
+
+    .planet-container:hover {
+      animation-play-state: paused;
+      z-index: 20;
+    }
+
+    .orb-1 {
+      --radius: var(--r1);
+    }
+
+    .orb-2 {
+      --radius: var(--r2);
+    }
+
+    .orb-3 {
+      --radius: var(--r3);
+    }
+
+    @keyframes orbit-anim {
+      0% {
+        transform: translate(-50%, -50%) rotate(var(--start-angle)) translateX(var(--radius)) rotate(calc(-1 * var(--start-angle)));
+      }
+
+      100% {
+        transform: translate(-50%, -50%) rotate(calc(var(--start-angle) + 360deg)) translateX(var(--radius)) rotate(calc(-1 * (var(--start-angle) + 360deg)));
+      }
+    }
+
+    @keyframes orbit-anim-rev {
+      0% {
+        transform: translate(-50%, -50%) rotate(var(--start-angle)) translateX(var(--radius)) rotate(calc(-1 * var(--start-angle)));
+      }
+
+      100% {
+        transform: translate(-50%, -50%) rotate(calc(var(--start-angle) - 360deg)) translateX(var(--radius)) rotate(calc(-1 * (var(--start-angle) - 360deg)));
+      }
+    }
+
+    .planet {
+      width: 50px;
+      height: 50px;
+      background: var(--bg-card);
+      backdrop-filter: blur(4px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--neon-blue);
+      font-size: 1.4rem;
+      border: 1px solid var(--border-neon);
+      box-shadow: 0 0 15px rgba(0, 180, 255, 0.2), inset 1px 1px 4px rgba(255, 255, 255, 0.05);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .planet:hover {
+      transform: scale(1.3);
+      box-shadow: 0 0 25px rgba(0, 255, 234, 0.6), inset 1px 1px 4px rgba(255, 255, 255, 0.2);
+      background: var(--bg-secondary);
+      color: var(--neon-cyan);
+      border-color: var(--neon-cyan);
+    }
+
+    .planet svg {
+      width: 60%;
+      height: 60%;
+      transition: all 0.3s ease;
+    }
+
+    .planet:hover svg {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 8px rgba(0, 255, 234, 0.7));
+    }
+
+    .planet.text-planet {
+      width: auto;
+      height: 36px;
+      padding: 0 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .planet::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      top: -30px;
+      background: rgba(2, 10, 18, 0.95);
+      color: var(--text-primary);
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-weight: 600;
+      border: 1px solid var(--neon-cyan);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    }
+
+    .planet:hover::after {
+      opacity: 1;
+      visibility: visible;
+      top: -45px;
+    }
+
+    .skills-header {
+      text-align: left;
+    }
+
+    /* animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pulse-green {
+      0% {
+        box-shadow: 0 0 4px var(--neon-green);
+      }
+
+      100% {
+        box-shadow: 0 0 12px var(--neon-green), 0 0 20px rgba(0, 255, 159, 0.4);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .hero-info-grid {
+        justify-content: center;
+      }
+
+      .hero-role {
+        text-align: center;
+        border-left: none;
+        padding-left: 0;
+      }
+
+      .section-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+      }
+
+      .section-title {
+        display: block;
+        text-align: center;
+      }
+
+      .skills-header {
+        text-align: center;
+      }
+
+      .contact-wrap {
+        flex-direction: column;
+      }
+
+      :root {
+        --r1: 88px;
+        --r2: 158px;
+        --r3: 238px;
+      }
+
+      .galaxy-container {
+        height: 520px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      section {
+        padding: 3rem 1.2rem;
+      }
+
+      .avatar-circle {
+        width: 200px;
+        height: 200px;
+      }
+
+      .avatar-initials {
+        font-size: 3rem;
+      }
+
+      :root {
+        --r1: 63px;
+        --r2: 113px;
+        --r3: 163px;
+      }
+
+      .galaxy-container {
+        height: 380px;
+      }
+
+      .planet {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+      }
+
+      .planet.text-planet {
+        height: 26px;
+        padding: 0 0.6rem;
+        font-size: 0.65rem;
+      }
+
+      .sun-avatar {
+        width: 60px;
+        height: 60px;
+      }
+    }
+
+    /* Certificate card enhancements */
+    .cert-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .cert-img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 160px;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border-neon);
+      background: var(--bg-secondary);
+      margin-bottom: 1.2rem;
+      cursor: pointer;
+    }
+
+    .cert-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .cert-hover-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(2, 10, 18, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      backdrop-filter: blur(2px);
+      gap: 0.5rem;
+      color: var(--neon-cyan);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cert-hover-overlay i {
+      font-size: 1.5rem;
+      filter: drop-shadow(0 0 5px var(--neon-cyan));
+      transition: transform 0.3s ease;
+    }
+
+    .cert-img-wrapper:hover .cert-img {
+      transform: scale(1.08);
+    }
+
+    .cert-img-wrapper:hover .cert-hover-overlay {
+      opacity: 1;
+    }
+
+    .cert-img-wrapper:hover .cert-hover-overlay i {
+      transform: scale(1.1);
+    }
+
+    /* Lightbox Modal */
+    .cert-lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(2, 10, 18, 0.9);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .cert-lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cert-lightbox-content {
+      position: relative;
+      max-width: 90%;
+      max-height: 80%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: scale(0.9);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .cert-lightbox.active .cert-lightbox-content {
+      transform: scale(1);
+    }
+
+    .cert-lightbox-img {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 2px solid var(--neon-cyan);
+      box-shadow: 0 0 30px rgba(0, 255, 234, 0.35);
+    }
+
+    .cert-lightbox-close {
+      position: absolute;
+      top: -45px;
+      right: 0;
+      font-size: 2.2rem;
+      color: var(--neon-cyan);
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: all 0.25s ease;
+      text-shadow: 0 0 10px rgba(0, 255, 234, 0.4);
+    }
+
+    .cert-lightbox-close:hover {
+      color: #fff;
+      transform: scale(1.1) rotate(90deg);
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+    }
+
+    .cert-lightbox-caption {
+      margin-top: 1.2rem;
+      color: var(--text-primary);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0 0 8px rgba(0, 180, 255, 0.5);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="#home" class="logo">
+      <img src="img/IMG_0769.jpeg" alt="SETTU V" class="logo-img">
+      <div class="logo-text-wrapper">
+        <span class="logo-name">SETTU V</span>
+        <span class="logo-role">Data Scientist</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <i class="fas fa-bars"></i>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">🏠 Home</a>
+    <a href="#about">👤 About Me</a>
+    <a href="#skills">⚙️ Skills</a>
+    <a href="#projects">📁 Projects</a>
+    <a href="#gallery">🖼️ Gallery</a>
+    <a href="#certificates">📜 Certificates</a>
+    <a href="#resume">📄 Resume</a>
+    <a href="#blog">📝 Blog</a>
+    <a href="#contact">📞 Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="container hero">
+      <div class="hero-content">
+        <h1>Hi, I'm <span>SETTU V</span></h1>
+        <p class="hero-role">Data Science Student • Python Developer • Data Analyst</p>
+        <p class="hero-desc">A passionate and driven B.Sc. Data Science graduate from Sacred Heart College.
+          I have successfully completed my degree and am ready to step into the professional world as a Data Analyst and
+          Python Developer.</p>
+        <div class="hero-info-grid">
+          <div class="info-chip"><i class="fas fa-map-marker-alt"></i> &gt; LOCATION: TIRUPATTUR, INDIA</div>
+          <div class="info-chip"><i class="fas fa-envelope"></i> &gt; EMAIL: settuvinayagam2710@gmail.com</div>
+        </div>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/settuv2004" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/settuv" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-github"></i></a>
+          <a href="mailto:settuvinayagam2710@gmail.com" class="social-icon"><i class="fas fa-envelope"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="hero-avatar">
+        <div class="avatar-circle">
+          <img src="img/IMG_0769.jpeg" alt="SETTU V">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + EDUCATION -->
+  <section id="about" class="fade-up">
+    <div class="container">
+      <h2 class="section-title">// 01. ABOUT ME</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 1rem;">
+        <div style="flex: 1.5;">
+          <p style="color: var(--text-secondary); line-height: 1.7; text-align: justify; margin-bottom: 1.2rem;">Hi, I'm
+            <strong style="color: var(--neon-cyan); font-weight: 600;">Settu V</strong> — a passionate and driven
+            <strong style="color: var(--neon-cyan); font-weight: 600;">B.Sc. Data Science</strong> graduate from <strong
+              style="color: var(--neon-cyan); font-weight: 600;">Sacred Heart College</strong>.
+            I have successfully completed my degree and am ready to step into the professional world as a <strong
+              style="color: var(--neon-cyan); font-weight: 600;">Data Analyst</strong>
+            and <strong style="color: var(--neon-cyan); font-weight: 600;">Python Developer</strong>.
+          </p>
+          <p style="color: var(--text-secondary); line-height: 1.7; text-align: justify; margin-bottom: 1.2rem;">My
+            interest in data science began with a curiosity to understand how data can help solve real-world problems.
+            As I explored tools like <strong style="color: var(--neon-cyan); font-weight: 600;">Python</strong>, <strong
+              style="color: var(--neon-cyan); font-weight: 600;">SQL</strong>, <strong
+              style="color: var(--neon-cyan); font-weight: 600;">Power BI</strong>, and <strong
+              style="color: var(--neon-cyan); font-weight: 600;">Tableau</strong>, that curiosity grew into a strong
+            passion for
+            analytics and technology.
+            I enjoy working with datasets, discovering valuable insights, and converting raw information into clear and
+            meaningful decisions.</p>
+          <p style="color: var(--text-secondary); line-height: 1.7; text-align: justify; margin-bottom: 1.2rem;">During
+            my <strong style="color: var(--neon-cyan); font-weight: 600;">6-month internship</strong> at <strong
+              style="color: var(--neon-cyan); font-weight: 600;">Tecxy</strong>, I gained hands-on experience working
+            with real-time business data.
+            I created interactive dashboards, handled SQL queries, and shared analytical insights with the team to
+            support better decision-making. This experience improved my analytical thinking, technical skills, and
+            understanding of how data is used in real business environments.</p>
+          <p style="color: var(--text-secondary); line-height: 1.7; text-align: justify;">I am now looking for an
+            <strong style="color: var(--neon-cyan); font-weight: 600;">entry-level opportunity as a Data
+              Analyst</strong> where I can apply my knowledge, continue learning, and grow
+            professionally. I strongly believe that data is more than just information — it helps businesses make
+            smarter and more effective decisions.
+          </p>
+          <div style="margin-top: 1.8rem;">
+            <h3
+              style="font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 2px; color: var(--neon-cyan); margin-bottom: 1.5rem; text-shadow: 0 0 5px rgba(0,255,234,0.3);">
+              <i class="fas fa-trophy"></i> &gt; HONORS_AWARDS
+            </h3>
+            <ul style="list-style: none;">
+              <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.5rem;">
+                <span
+                  style="display: inline-block; width: 8px; height: 8px; background: var(--neon-green); border-radius: 50%; box-shadow: 0 0 8px var(--neon-green); margin-top: 6px; animation: pulse-green 1s infinite alternate;"></span>
+                <div>
+                  <strong style="color: var(--text-primary);">Outstanding Student Award</strong>
+                  <div style="font-size: 0.85rem; color: var(--text-secondary);">Department of Data Science (April 2025)
+                  </div>
+                </div>
+              </li>
+              <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.5rem;">
+                <span
+                  style="display: inline-block; width: 8px; height: 8px; background: var(--neon-green); border-radius: 50%; box-shadow: 0 0 8px var(--neon-green); margin-top: 6px; animation: pulse-green 1s infinite alternate;"></span>
+                <div>
+                  <strong style="color: var(--text-primary);">1st Place Champion</strong>
+                  <div style="font-size: 0.85rem; color: var(--text-secondary);">Prompt Engineering Competition (Tamil
+                    Nadu Library Association)</div>
+                </div>
+              </li>
+              <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.5rem;">
+                <span
+                  style="display: inline-block; width: 8px; height: 8px; background: var(--neon-green); border-radius: 50%; box-shadow: 0 0 8px var(--neon-green); margin-top: 6px; animation: pulse-green 1s infinite alternate;"></span>
+                <div>
+                  <strong style="color: var(--text-primary);">Department Secretary</strong>
+                  <div style="font-size: 0.85rem; color: var(--text-secondary);">Organized multiple departmental events
+                    &
+                    outreach initiatives</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 1.5rem;">
+          <div
+            style="background: var(--bg-card); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border-neon); backdrop-filter: blur(8px);">
+            <h3
+              style="font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 2px; color: var(--neon-cyan); text-shadow: 0 0 5px rgba(0,255,234,0.3); margin-bottom: 1.5rem;">
+              <i class="fas fa-briefcase"></i> &gt; EXPERIENCE_TIMELINE
+            </h3>
+            <div class="exp-item">
+              <div class="edu-degree">Data Analyst Intern</div>
+              <div class="edu-detail"
+                style="color: var(--neon-green); font-family: 'Share Tech Mono', monospace; font-weight: 600; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; margin-top: 0.25rem;">
+                Tecxy | Jun 2025 – Nov 2025 (6 Months)</div>
+              <div class="edu-detail"
+                style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.6rem; line-height: 1.5;">
+                <ul style="list-style-type: none; padding-left: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+                  <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
+
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div
+            style="background: var(--bg-card); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border-neon); backdrop-filter: blur(8px);">
+            <h3
+              style="font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 2px; color: var(--neon-cyan); text-shadow: 0 0 5px rgba(0,255,234,0.3); margin-bottom: 1.5rem;">
+              <i class="fas fa-graduation-cap"></i> &gt; EDUCATION_TIMELINE
+            </h3>
+            <div class="edu-item">
+              <div class="edu-degree">B.Sc. Data Science</div>
+              <div class="edu-detail">Sacred Heart College, Tirupattur | 2023 – 2026</div>
+              <div class="edu-detail">CGPA : 8.5</div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-degree">Higher Secondary (12th)</div>
+              <div class="edu-detail">State Board | 85%</div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-degree">Web Designing Course</div>
+              <div class="edu-detail">Sacred Heart College | Nov 2024</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS GALAXY -->
+  <section id="skills" class="fade-up">
+    <div class="container">
+      <div class="skills-header">
+        <h2 class="section-title">// 02. TECHNICAL ARSENAL</h2>
+        <p
+          style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 2rem; font-family: 'Share Tech Mono', monospace;">
+          Explore my skill universe on the right and categories on the left!</p>
+      </div>
+
+      <div
+        style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; background: var(--bg-card); border-radius: 12px; padding: 2rem; border: 1px solid var(--border-neon); backdrop-filter: blur(8px);">
+        <!-- Left Side: Skill List -->
+        <div style="flex: 1; min-width: 300px;">
+
+          <div style="margin-bottom: 1.5rem;">
+            <h4
+              style="font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--text-primary); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fas fa-code"
+                style="color: var(--neon-blue); filter: drop-shadow(0 0 3px var(--neon-blue));"></i> &gt;
+              PROGRAMMING_LANGUAGES
+            </h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <span class="skill-badge">Python</span>
+              <span class="skill-badge">SQL</span>
+              <span class="skill-badge">PHP</span>
+              <span class="skill-badge">R Program</span>
+              <span class="skill-badge">C ++</span>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <h4
+              style="font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--text-primary); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fas fa-laptop-code"
+                style="color: var(--neon-blue); filter: drop-shadow(0 0 3px var(--neon-blue));"></i> &gt;
+              WEB_TECHNOLOGIES
+            </h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <span class="skill-badge">HTML</span>
+              <span class="skill-badge">CSS</span>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <h4
+              style="font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--text-primary); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fas fa-chart-pie"
+                style="color: var(--neon-blue); filter: drop-shadow(0 0 3px var(--neon-blue));"></i> &gt;
+              DATA_VISUALIZATION
+            </h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <span class="skill-badge">Power BI</span>
+              <span class="skill-badge">Tableau</span>
+              <span class="skill-badge">MS Excel</span>
+              <span class="skill-badge">Matplotlib</span>
+              <span class="skill-badge">Seaborn</span>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <h4
+              style="font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--text-primary); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fas fa-database"
+                style="color: var(--neon-blue); filter: drop-shadow(0 0 3px var(--neon-blue));"></i> &gt;
+              DATABASES_TOOLS
+            </h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <span class="skill-badge">MySQL</span>
+              <span class="skill-badge">Data Cleaning</span>
+              <span class="skill-badge">SQL Queries</span>
+            </div>
+          </div>
+
+          <div>
+            <h4
+              style="font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--text-primary); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fas fa-users"
+                style="color: var(--neon-blue); filter: drop-shadow(0 0 3px var(--neon-blue));"></i> &gt; SOFT_SKILLS
+            </h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <span class="skill-badge">Teamwork</span>
+              <span class="skill-badge">Problem Solving</span>
+              <span class="skill-badge">Communication</span>
+              <span class="skill-badge">Quick Learner</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Galaxy -->
+        <div style="flex: 1; min-width: 300px; display: flex; justify-content: center; overflow: hidden;">
+          <div class="galaxy-wrapper" style="padding: 0; display: flex; justify-content: center;">
+            <div class="galaxy-container">
+              <!-- Center Sun (Monitor Icon) -->
+              <div class="sun-avatar"
+                style="display: flex; align-items: center; justify-content: center; border: 2px solid var(--neon-blue); border-radius: 50%; box-shadow: 0 0 25px rgba(0, 180, 255, 0.5); width: 90px; height: 90px; background: var(--bg-secondary);">
+                <i class="fas fa-desktop"
+                  style="font-size: 2.5rem; color: var(--neon-blue); filter: drop-shadow(0 0 8px var(--neon-blue));"></i>
+              </div>
+
+              <!-- Orbit rings background -->
+              <div class="galaxy-ring g-ring-1"></div>
+              <div class="galaxy-ring g-ring-2"></div>
+              <div class="galaxy-ring g-ring-3"></div>
+
+              <!-- Ring 1: Programming Languages (radius var(--r1)) -->
+              <div class="planet-container orb-1" style="--start-angle: 0deg; --duration: 25s;">
+                <div class="planet" data-tooltip="Python">
+                  <svg viewBox="0 0 110 110">
+                    <defs>
+                      <linearGradient id="py-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#3776ab" />
+                        <stop offset="100%" stop-color="#1e466a" />
+                      </linearGradient>
+                      <linearGradient id="py-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffd43b" />
+                        <stop offset="100%" stop-color="#ffe873" />
+                      </linearGradient>
+                    </defs>
+                    <path fill="url(#py-blue)"
+                      d="M55 5C41.7 5 31.9 6.8 28.5 10.3c-4.4 4.5-4.1 11.2-4.1 17.2h25.8v3.6H6.1C3.4 31.1.5 32.7.5 44.5c0 10.8 2.2 14.5 7.1 17.9 4.3 3 10.6 2.6 15.6 2.6h9.1v-12.8c0-7.3 6.1-13.4 13.4-13.4h25.8c7.3 0 13.4-6.1 13.4-13.4V18.4C84.9 10 75 5 55 5zm-14.7 9c2.7 0 4.9 2.2 4.9 4.9s-2.2 4.9-4.9 4.9-4.9-2.2-4.9-4.9 2.2-4.9 4.9-4.9z" />
+                    <path fill="url(#py-yellow)"
+                      d="M55 105c13.3 0 23.1-1.8 26.5-5.3 4.4-4.5 4.1-11.2 4.1-17.2H59.8v-3.6h44.1c2.7 0 5.6-1.6 5.6-13.4 0-10.8-2.2-14.5-7.1-17.9-4.3-3-10.6-2.6-15.6-2.6h-9.1v12.8c0 7.3-6.1 13.4-13.4 13.4H43.5c-7.3 0-13.4 6.1-13.4 13.4v17.2c0 8.4 9.9 13.4 29.9 13.4zm14.7-9c-2.7 0-4.9-2.2-4.9-4.9s2.2-4.9 4.9-4.9 4.9 2.2 4.9 4.9-2.2 4.9-4.9-4.9z" />
+                  </svg>
+                </div>
+              </div>
+              <div class="planet-container orb-1" style="--start-angle: 72deg; --duration: 25s;">
+                <div class="planet" data-tooltip="SQL">
+                  <svg viewBox="0 0 64 64">
+                    <defs>
+                      <linearGradient id="db-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#00ffea" />
+                        <stop offset="100%" stop-color="#00b4ff" />
+                      </linearGradient>
+                    </defs>
+                    <ellipse cx="32" cy="16" rx="22" ry="8" fill="none" stroke="url(#db-grad)" stroke-width="3" />
+                    <path d="M10 16v12c0 4.4 9.8 8 22 8s22-3.6 22-8V16" fill="none" stroke="url(#db-grad)"
+                      stroke-width="3" />
+                    <path d="M10 28v12c0 4.4 9.8 8 22 8s22-3.6 22-8V28" fill="none" stroke="url(#db-grad)"
+                      stroke-width="3" />
+                    <path d="M16 16c0 1.5 7.2 3 16 3s16-1.5 16-3" fill="none" stroke="url(#db-grad)" stroke-width="2"
+                      stroke-dasharray="2,2" />
+                  </svg>
+                </div>
+              </div>
+              <div class="planet-container orb-1" style="--start-angle: 144deg; --duration: 25s;">
+                <div class="planet" data-tooltip="PHP">
+                  <svg viewBox="0 0 120 120">
+                    <defs>
+                      <linearGradient id="php-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#8892bf" />
+                        <stop offset="100%" stop-color="#4f5b93" />
+                      </linearGradient>
+                    </defs>
+                    <ellipse cx="60" cy="60" rx="55" ry="32" fill="url(#php-grad)" />
+                    <text x="60" y="70" font-family="'Share Tech Mono', sans-serif" font-weight="900" font-size="28"
+                      fill="#ffffff" text-anchor="middle">php</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="planet-container orb-1" style="--start-angle: 216deg; --duration: 25s;">
+                <div class="planet" data-tooltip="R Program">
+                  <svg viewBox="0 0 100 100">
+                    <defs>
+                      <linearGradient id="r-ellipse" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#cbd5e1" />
+                        <stop offset="100%" stop-color="#64748b" />
+                      </linearGradient>
+                      <linearGradient id="r-letter" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#2563eb" />
+                        <stop offset="100%" stop-color="#1d4ed8" />
+                      </linearGradient>
+                    </defs>
+                    <ellipse cx="50" cy="45" rx="42" ry="26" fill="url(#r-ellipse)" opacity="0.85" />
+                    <path
+                      d="M36 25h16c8 0 13 4 13 9 0 4-3 8-8 9l10 17H56l-9-15H43v15H36V25zm7 7v10h8c4 0 6-2 6-5s-2-5-6-5h-8z"
+                      fill="url(#r-letter)" />
+                  </svg>
+                </div>
+              </div>
+              <div class="planet-container orb-1" style="--start-angle: 288deg; --duration: 25s;">
+                <div class="planet" data-tooltip="C ++">
+                  <svg viewBox="0 0 100 100">
+                    <defs>
+                      <linearGradient id="cpp-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00599c" />
+                        <stop offset="100%" stop-color="#004482" />
+                      </linearGradient>
+                    </defs>
+                    <polygon points="50,5 92,20 92,65 50,95 8,65 8,20" fill="url(#cpp-grad)" />
+                    <text x="50" y="62" font-family="'Exo 2', sans-serif" font-weight="900" font-size="34"
+                      fill="#ffffff" text-anchor="middle">C++</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Ring 2: Web Technologies & Databases Tools (radius var(--r2), reversed) -->
+              <div class="planet-container rev orb-2" style="--start-angle: 36deg; --duration: 35s;">
+                <div class="planet" data-tooltip="HTML">
+                  <svg viewBox="0 0 100 100">
+                    <defs>
+                      <linearGradient id="html-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#e34f26" />
+                        <stop offset="100%" stop-color="#f06529" />
+                      </linearGradient>
+                    </defs>
+                    <path fill="url(#html-grad)" d="M12 85l-7-73h78l-7 73-32 9z" />
+                    <path fill="#ebebeb" d="M50 17v29h16.2l-1.5 17.5-14.7 4v-29.2" />
+                    <path fill="#ffffff" d="M50 17v12.2H33.8l1.3 14H50v12.3L37.8 52.3 37 43.2H24.8l2 25.3 23.2 6.5" />
+                  </svg>
+                </div>
+              </div>
+              <div class="planet-container rev orb-2" style="--start-angle: 108deg; --duration: 35s;">
+                <div class="planet" data-tooltip="CSS">
+                  <svg viewBox="0 0 100 100">
+                    <defs>
+                      <linearGradient id="css-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1572b6" />
+                        <stop offset="100%" stop-color="#33a9dc" />
+                      </linearGradient>
+                    </defs>
+                    <path fill="url(#css-grad)" d="M12 85l-7-73h78l-7 73-32 9z" />
+                    <path fill="#ffffff" d="M50 17v12.2H33.8l1.3 14H50V56l-12.2-3.3-.8-9.2H24.8l2 25.3 23.2 6.5V17z" />
+                    <path fill="#ebebeb" d="M50 17v29.2h14.8l-1.4 15.6L50 65.1V77l23.2-6.5 2-25.3H50V17z" />
+                  </svg>
+                </div>
+              </div>
+              <div class="planet-container rev orb-2" style="--start-angle: 180deg; --duration: 35s;">
+                <div class="planet" data-tooltip="MySQL">
+                  <svg viewBox="0 0 100 100">
+                    <defs>
+                      <linearGradient id="mysql-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00618a" />
+                        <stop offset="100%" stop-color="#00758f" />
+                      </linearGradient>
+                      <linearGradient id="mysql-grad-2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#e49307" />
+                        <stop offset="100%" stop-color="#f29111" />
+                      </linearGradient>
+                    </defs>
+                    <ellipse cx="50" cy="70" rx="35" ry="15" fill="none" stroke="url(#mysql-grad-1)" stroke-width="4" />
+                    <path d="M15 70v15c0 8.3 15.7 15 35 15s35-6.7 35-15V70" fill="none" stroke="url(#mysql-grad-1)"
+                      stroke-width="4" />
+                    <path fill="url(#mysql-grad-2)"
+                      d="M52 10c-15 0-28 10-33 24-2 6-2 13 1 19 2 4 6 7 10 9 4-10 12-18 22-22 8-3 17-3 25 1 2 1 4 2 5 4-1-8-5-16-12-21-6-4-15-6-23-6z" />
+                    <path fill="url(#mysql-grad-1)"
+                      d="M85 38c-3-2-6-4-10-4-8 0-16 6-18 14-2 7 1 15 7 19 6 4 14 3 19-2 5-5 6-13 4-19l-2 2z" />
+                  </svg>
+                </div>
+              </div>
+              <div class="planet-container rev orb-2" style="--start-angle: 252deg; --duration: 35s;">
+                <div class="planet" data-tooltip="Data Cleaning">
+                  <svg viewBox="0 0 64 64">
+                    <defs>
+                      <linearGradient id="clean-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00ff9f" />
+                        <stop offset="100%" stop-color="#00ffea" />
+                      </linearGradient>
+                    </defs>
+                    <line x1="48" y1="12" x2="28" y2="32" stroke="url(#clean-grad)" stroke-width="4"
+                      stroke-linecap="round" />
+                    <path d="M28 32l-10 14c-1 1-3 1-4 0l-4-4c-1-1-1-3 0-4l14-10z" fill="url(#clean-grad)" />
+                    <line x1="16" y1="44" x2="10" y2="50" stroke="url(#clean-grad)" stroke-width="2" />
+                    <line x1="20" y1="40" x2="14" y2="46" stroke="url(#clean-grad)" stroke-width="2" />
+                    <path d="M42 22l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#ffffff" />
+                    <path d="M52 38l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z" fill="#ffffff" opacity="0.8" />
+                    <circle cx="22" cy="18" r="2" fill="#00ff9f" />
+                    <circle cx="34" cy="46" r="3" fill="#00ffea" />
+                  </svg>
+                </div>
+              </div>
+              <div class="planet-container rev orb-2" style="--start-angle: 324deg; --duration: 35s;">
+                <div class="planet" data-tooltip="SQL Queries">
+                  <svg viewBox="0 0 64 64">
+                    <defs>
+                      <linearGradient id="term-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00b4ff" />
+                        <stop offset="100%" stop-color="#9b59b6" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="6" y="10" width="52" height="44" rx="6" ry="6" fill="none" stroke="url(#term-grad)"
+                      stroke-width="3" />
+                    <line x1="6" y1="22" x2="58" y2="22" stroke="url(#term-grad)" stroke-width="2" />
+                    <circle cx="12" cy="16" r="2" fill="#ff5f56" />
+                    <circle cx="18" cy="16" r="2" fill="#ffbd2e" />
+                    <circle cx="24" cy="16" r="2" fill="#27c93f" />
+                    <path d="M14 30l4 4-4 4" fill="none" stroke="#00ffea" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                    <line x1="24" y1="38" x2="38" y2="38" stroke="#00ffea" stroke-width="2" stroke-linecap="round" />
+                    <line x1="14" y1="46" x2="48" y2="46" stroke="#9b59b6" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Ring 3: Data & Visualization (radius var(--r3)) -->
+              <div class="planet-container orb-3" style="--start-angle: 18deg; --duration: 45s;">
+                <div class="planet" data-tooltip="Power BI">
+                  <svg viewBox="0 0 100 100">
+                    <defs>
+                      <linearGradient id="pbi-y1" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#e6ad12" />
+                        <stop offset="100%" stop-color="#c7910a" />
+                      </linearGradient>
+                      <linearGradient id="pbi-y2" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#f9d854" />
+                        <stop offset="100%" stop-color="#e6ad12" />
+                      </linearGradient>
+                      <linearGradient id="pbi-y3" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#ffe885" />
+                        <stop offset="100%" stop-color="#f9d854" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="20" y="55" width="16" height="30" rx="3" fill="url(#pbi-y1)" />
+                    <rect x="42" y="35" width="16" height="50" rx="3" fill="url(#pbi-y2)" />
+                    <rect x="64" y="15" width="16" height="70" rx="3" fill="url(#pbi-y3)" />
+                  </svg>
+                </div>
+              </div>
+              <div class="planet-container orb-3" style="--start-angle: 90deg; --duration: 45s;">
+                <div class="planet" data-tooltip="Tableau">
+                  <svg viewBox="0 0 100 100">
+                    <defs>
+                      <style>
+                        .tbl-red {
+                          fill: #e9362b;
+                        }
+
+                        .tbl-blue {
+                          fill: #1f6cb0;
+                        }
+
+                        .tbl-orange {
+                          fill: #f38b1e;
+                        }
+
+                        .tbl-green {
+                          fill: #48a047;
+                        }
+
+                        .tbl-purple {
+                          fill: #8a3c8e;
+                        }
+                      </style>
+                    </defs>
+                    <path d="M50 36v28M36 50h28" stroke="#e9362b" stroke-width="8" stroke-linecap="round" />
+                    <path d="M28 22v12M22 28h12" stroke="#1f6cb0" stroke-width="5" stroke-linecap="round" />
+                    <path d="M72 22v12M66 28h12" stroke="#f38b1e" stroke-width="5" stroke-linecap="round" />
+                    <path d="M28 66v12M22 72h12" stroke="#48a047" stroke-width="5" stroke-linecap="round" />
+                    <path d="M72 66v12M66 72h12" stroke="#8a3c8e" stroke-width="5" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+              <div class="planet-container orb-3" style="--start-angle: 162deg; --duration: 45s;">
+                <div class="planet" data-tooltip="MS Excel">
+                  <svg viewBox="0 0 100 100">
+                    <defs>
+                      <linearGradient id="xl-green" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#107c41" />
+                        <stop offset="100%" stop-color="#0a5c30" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="22" y="15" width="60" height="70" rx="6" fill="#107c41" opacity="0.15" stroke="#107c41"
+                      stroke-width="4" />
+                    <line x1="42" y1="15" x2="42" y2="85" stroke="#107c41" stroke-width="2" opacity="0.3" />
+                    <line x1="62" y1="15" x2="62" y2="85" stroke="#107c41" stroke-width="2" opacity="0.3" />
+                    <line x1="22" y1="38" x2="82" y2="38" stroke="#107c41" stroke-width="2" opacity="0.3" />
+                    <line x1="22" y1="62" x2="82" y2="62" stroke="#107c41" stroke-width="2" opacity="0.3" />
+                    <rect x="12" y="25" width="46" height="50" rx="4" fill="url(#xl-green)" />
+                    <text x="35" y="60" font-family="'Exo 2', sans-serif" font-weight="900" font-size="32"
+                      fill="#ffffff" text-anchor="middle">X</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="planet-container orb-3" style="--start-angle: 234deg; --duration: 45s;">
+                <div class="planet" data-tooltip="Matplotlib">
+                  <svg viewBox="0 0 100 100">
+                    <defs>
+                      <linearGradient id="mpl-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#11557c" />
+                        <stop offset="100%" stop-color="#11334c" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="url(#mpl-grad)" stroke-width="3" />
+                    <path d="M20 70 Q 35 20, 50 60 T 80 30" fill="none" stroke="#00ffea" stroke-width="4"
+                      stroke-linecap="round" />
+                    <circle cx="20" cy="70" r="4" fill="#00ff9f" />
+                    <circle cx="38" cy="28" r="4" fill="#00ff9f" />
+                    <circle cx="50" cy="60" r="4" fill="#00ff9f" />
+                    <circle cx="80" cy="30" r="4" fill="#00ff9f" />
+                  </svg>
+                </div>
+              </div>
+              <div class="planet-container orb-3" style="--start-angle: 306deg; --duration: 45s;">
+                <div class="planet" data-tooltip="Seaborn">
+                  <svg viewBox="0 0 100 100">
+                    <defs>
+                      <linearGradient id="sb-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4c72b0" />
+                        <stop offset="100%" stop-color="#c44e52" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M15 80 C 25 80, 30 40, 45 40 C 60 40, 65 75, 85 75" fill="none" stroke="#4c72b0"
+                      stroke-width="4" stroke-linecap="round" />
+                    <path d="M15 80 C 25 80, 35 25, 50 25 C 65 25, 70 75, 85 75" fill="none" stroke="#c44e52"
+                      stroke-width="4" stroke-linecap="round" opacity="0.8" />
+                    <path d="M15 80 C 25 80, 40 55, 55 55 C 70 55, 75 75, 85 75" fill="none" stroke="#55a868"
+                      stroke-width="4" stroke-linecap="round" opacity="0.8" />
+                    <line x1="10" y1="80" x2="90" y2="80" stroke="var(--text-muted)" stroke-width="2" />
+                  </svg>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- PROJECTS (custom based on skills) -->
+  <section id="projects" class="fade-up">
+    <div class="container">
+      <h2 class="section-title">// 03. FEATURED PROJECTS</h2>
+      <div class="card-grid">
+        <!-- Student Performance Analysis Project -->
+        <div class="project-card">
+          <div class="project-img-wrapper">
+            <img src="img/P1.jpeg" alt="Student Performance Analysis" class="project-img">
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem;">
+            <div class="card-icon"
+              style="margin-bottom: 0; width: 38px; height: 38px; font-size: 1.1rem; flex-shrink: 0;"><i
+                class="fas fa-database"></i></div>
+            <h4 style="margin-bottom: 0; font-size: 1.15rem;">Student Performance Analysis</h4>
+          </div>
+          <p>SQL + Python project analyzing academic datasets, cleaning data, generating actionable insights for
+            educators.</p>
+          <div class="project-tags">
+            <span class="project-tag">SQL</span>
+            <span class="project-tag">Pandas</span>
+            <span class="project-tag">Matplotlib</span>
+          </div>
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.2rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div class="date-tag" style="margin-top: 0;">2025</div>
+            <div class="project-links">
+              <a href="https://github.com/settuv/student-performance-analysis" class="project-link-btn" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fab fa-github"></i> Code
+              </a>
+              <a href="https://github.com/settuv/student-performance-analysis#readme" class="project-link-btn"
+                target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-external-link-alt"></i> Details
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Department Fest Registration & Management System Project -->
+        <div class="project-card">
+          <div class="project-img-wrapper">
+            <img src="img/P2.png" alt="Department Fest Registration & Management System" class="project-img">
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem;">
+            <div class="card-icon"
+              style="margin-bottom: 0; width: 38px; height: 38px; font-size: 1.1rem; flex-shrink: 0;"><i
+                class="fas fa-calendar-alt"></i></div>
+            <h4 style="margin-bottom: 0; font-size: 1.15rem;">Dept Fest Registration & Mgmt</h4>
+          </div>
+          <p>Interactive web portal for event registration, scheduling, ticket booking, and real-time dashboard
+            analytics for event coordinators.</p>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">PHP</span>
+            <span class="project-tag">JS</span>
+            <span class="project-tag">MySQL</span>
+          </div>
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.2rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div class="date-tag" style="margin-top: 0;">2025</div>
+            <div class="project-links">
+              <a href="https://github.com/settuv/dept-fest-mgmt" class="project-link-btn" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fab fa-github"></i> Code
+              </a>
+              <a href="https://datafest2026.42web.io/" class="project-link-btn" target="_blank"
+                rel="noopener noreferrer">
+                <i class="fas fa-external-link-alt"></i> Live
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="fade-up">
+    <div class="container">
+      <h2 class="section-title">// 04. GALLERY</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80"
+            alt="Tech Setup">
+          <div class="gallery-overlay">
+            <h4>Data Conference 2025</h4>
+            <p style="color: var(--text-secondary); font-size: 0.85rem;">Presenting insights on AI.</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+            alt="Data Analysis">
+          <div class="gallery-overlay">
+            <h4>Hackathon Winners</h4>
+            <p style="color: var(--text-secondary); font-size: 0.85rem;">1st place at TechFest.</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80"
+            alt="Teamwork">
+          <div class="gallery-overlay">
+            <h4>Team Brainstorming</h4>
+            <p style="color: var(--text-secondary); font-size: 0.85rem;">Working on our senior project.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates" class="fade-up">
+    <div class="container">
+      <h2 class="section-title">// 05. CREDENTIALS</h2>
+      <div class="card-grid">
+        <!-- Certificate 1 -->
+        <div class="cert-card">
+          <div class="cert-img-wrapper" data-cert-src="img/C1.jpg"
+            data-cert-title="Data Visualisation: Empowering Business with Effective Insights">
+            <img src="img/C1.jpg" alt="Data Visualisation: Empowering Business with Effective Insights"
+              class="cert-img">
+            <div class="cert-hover-overlay">
+              <i class="fas fa-search-plus"></i>
+              <span>View Certificate</span>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem;">
+            <div class="card-icon"
+              style="margin-bottom: 0; width: 38px; height: 38px; font-size: 1.1rem; flex-shrink: 0;"><i
+                class="fas fa-chart-pie"></i></div>
+            <h4 style="margin-bottom: 0; font-size: 1.15rem;">Data Visualisation: Effective Insights</h4>
+          </div>
+          <p style="flex-grow: 1;">Tata Group & Forage Job Simulation. Completed practical tasks including: framing the
+            business scenario, choosing & creating effective visuals, and communicating deep analytics insights.</p>
+          <div class="date-tag" style="margin-top: 1rem; align-self: flex-start;">SIMULATION // February 26th, 2026
+          </div>
+        </div>
+
+        <!-- Certificate 2 -->
+        <div class="cert-card">
+          <div class="cert-img-wrapper" data-cert-src="img/C2.jpg"
+            data-cert-title="GenAI Powered Data Analytics Job Simulation">
+            <img src="img/C2.jpg" alt="GenAI Powered Data Analytics Job Simulation" class="cert-img">
+            <div class="cert-hover-overlay">
+              <i class="fas fa-search-plus"></i>
+              <span>View Certificate</span>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem;">
+            <div class="card-icon"
+              style="margin-bottom: 0; width: 38px; height: 38px; font-size: 1.1rem; flex-shrink: 0;"><i
+                class="fas fa-brain"></i></div>
+            <h4 style="margin-bottom: 0; font-size: 1.15rem;">GenAI Powered Data Analytics</h4>
+          </div>
+          <p style="flex-grow: 1;">Tata Group & Forage Job Simulation. Performed exploratory data analysis, predicted
+            delinquency using AI, designed collection strategies, and crafted data storytelling reports.</p>
+          <div class="date-tag" style="margin-top: 1rem; align-self: flex-start;">SIMULATION // April 4th, 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume" class="fade-up">
+    <div class="container">
+      <h2 class="section-title">// 06. DATA BRIEF</h2>
+      <div class="resume-section">
+        <p
+          style="max-width: 700px; margin: 0 auto 1.5rem; color: var(--text-secondary); font-size: 1.05rem; line-height: 1.6; font-family: 'Exo 2', sans-serif;">
+          A high-impact snapshot of my professional credentials and academic foundation. For a comprehensive offline
+          overview of my project architectures and complete experience, download the PDF below.
+        </p>
+
+        <div class="resume-summary-grid">
+          <!-- Item 1: Academics -->
+          <div class="resume-summary-card">
+            <h4><i class="fas fa-graduation-cap"></i> Academic Profile</h4>
+            <p><strong>B.Sc. Data Science</strong> graduate from Sacred Heart College (2023 - 2026). Achieved a strong
+              academic standing with a CGPA of <strong>8.5</strong>.</p>
+          </div>
+
+          <!-- Item 2: Experience -->
+          <div class="resume-summary-card">
+            <h4><i class="fas fa-briefcase"></i> Experience</h4>
+            <p><strong>6-Month Internship</strong> at Tecxy. Gained hands-on experience handling SQL databases, building
+              interactive dashboards, and reporting metrics.</p>
+          </div>
+
+          <!-- Item 3: Tech Arsenal -->
+          <div class="resume-summary-card">
+            <h4><i class="fas fa-tools"></i> Core Tech</h4>
+            <p>Proficient in <strong>Python, SQL (MySQL)</strong>, and front-end tools. Advanced visualization via
+              <strong>Power BI, Tableau</strong>, Excel, Matplotlib, and Seaborn.
+            </p>
+          </div>
+
+          <!-- Item 4: Achievements -->
+          <div class="resume-summary-card">
+            <h4><i class="fas fa-award"></i> Key Honors</h4>
+            <p>Recipient of the <strong>Outstanding Student Award (2025)</strong>, Department Secretary, and 1st place
+              in Prompt Engineering Competition.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-top: 1rem;">
+          <a href="resume.html" class="btn-primary">
+            <i class="fas fa-file-invoice"></i> View & Print Resume
+          </a>
+          <a href="Settu_V_Resume.pdf" download="Settu_V_Resume.pdf" class="btn-outline"
+            style="padding: 1rem 2.2rem; font-size: 1.1rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.8rem;">
+            <i class="fas fa-file-pdf"></i> Save as PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog" class="fade-up">
+    <div class="container">
+      <h2 class="section-title">// 07. LOG FILES</h2>
+      <div class="blog-grid">
+        <div class="blog-card">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+              alt="Blog 1">
+            <div class="blog-date">Apr 04, 2026</div>
+          </div>
+          <div class="blog-content">
+            <h3 class="blog-title">Getting Started with Power BI for Dashboarding</h3>
+            <p class="blog-desc">Learn the fundamentals of creating interactive and insightful dashboards using Power BI
+              and DAX strategies.</p>
+            <div>
+              <a href="#" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=800&q=80"
+              alt="Blog 2">
+            <div class="blog-date">Mar 12, 2026</div>
+          </div>
+          <div class="blog-content">
+            <h3 class="blog-title">Top 5 Python Libraries for Data Science</h3>
+            <p class="blog-desc">A deep dive into Pandas, NumPy, Matplotlib, Seaborn, and Scikit-Learn for your next
+              data project.</p>
+            <div>
+              <a href="#" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+              alt="Blog 3">
+            <div class="blog-date">Feb 28, 2026</div>
+          </div>
+          <div class="blog-content">
+            <h3 class="blog-title">The Art of Storytelling with Data</h3>
+            <p class="blog-desc">Data without context is just noise. Discover how to frame your insights to compel
+              action.</p>
+            <div>
+              <a href="#" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="fade-up">
+    <div class="container">
+      <h2 class="section-title">// 08. CONNECT SYSTEM</h2>
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <h3
+            style="font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 2px; color: var(--neon-cyan); margin-bottom: 1.5rem; text-shadow: 0 0 5px rgba(0,255,234,0.3);">
+            &gt; CONNECT_CHANNELS</h3>
+          <p><i class="fas fa-envelope"></i> settuvinayagam210@gmail.com</p>
+          <p><i class="fas fa-phone-alt"></i> +91 9361539100</p>
+          <p><i class="fas fa-map-pin"></i> Tirupattur, Tamil Nadu, India</p>
+          <div class="social-links" style="margin-top: 1.5rem;">
+            <a href="https://www.linkedin.com/in/settuv2004" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/settuv" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-github"></i></a>
+            <a href="mailto:settuvinayagam2710@gmail.com" class="social-icon"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <form class="contact-form" action="#" method="post">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Email Address" required>
+          <textarea rows="3" placeholder="Message..."></textarea>
+          <button type="submit">Send Message <i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+  </section>
+
+  <!-- CERTIFICATE LIGHTBOX MODAL -->
+  <div id="certLightbox" class="cert-lightbox">
+    <div class="cert-lightbox-content">
+      <button id="certLightboxClose" class="cert-lightbox-close" aria-label="Close lightbox">&times;</button>
+      <img id="certLightboxImg" src="" alt="Certificate Preview" class="cert-lightbox-img">
+      <div id="certLightboxCaption" class="cert-lightbox-caption"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 SETTU V — Data Science Portfolio | Built with <i class="fas fa-bolt"
+        style="color:var(--neon-cyan); filter: drop-shadow(0 0 4px var(--neon-cyan));"></i> & neural connection</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // Active nav highlight & scroll fade
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+      // fade-up observer
+      const faders = document.querySelectorAll('.fade-up');
+      faders.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 80) {
+          el.classList.add('visible');
+        }
+      });
+    });
+
+    // Intersection observer for fade-up
+    const faders = document.querySelectorAll('.fade-up');
+    const appearOptions = { threshold: 0.1 };
+    const appearOnScroll = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          appearOnScroll.unobserve(entry.target);
+        }
+      });
+    }, appearOptions);
+    faders.forEach(fader => appearOnScroll.observe(fader));
+
+    // Certificate Lightbox Interaction
+    const certLightbox = document.getElementById('certLightbox');
+    const certLightboxImg = document.getElementById('certLightboxImg');
+    const certLightboxCaption = document.getElementById('certLightboxCaption');
+    const certLightboxClose = document.getElementById('certLightboxClose');
+
+    document.querySelectorAll('.cert-img-wrapper').forEach(wrapper => {
+      wrapper.addEventListener('click', () => {
+        const src = wrapper.getAttribute('data-cert-src');
+        const title = wrapper.getAttribute('data-cert-title');
+
+        certLightboxImg.src = src;
+        certLightboxCaption.textContent = title;
+        certLightbox.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Disable background scroll
+      });
+    });
+
+    const closeLightbox = () => {
+      certLightbox.classList.remove('active');
+      document.body.style.overflow = ''; // Re-enable background scroll
+      // Clear image source after transition to prevent flicker on reopen
+      setTimeout(() => {
+        if (!certLightbox.classList.contains('active')) {
+          certLightboxImg.src = '';
+        }
+      }, 400);
+    };
+
+    certLightboxClose.addEventListener('click', closeLightbox);
+    certLightbox.addEventListener('click', (e) => {
+      // Close only if click is outside the content container
+      if (e.target === certLightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && certLightbox.classList.contains('active')) {
+        closeLightbox();
+      }
+    });
+
+    // manual trigger for first load
+    window.dispatchEvent(new Event('scroll'));
+  </script>
+</body>
+
+</html>
